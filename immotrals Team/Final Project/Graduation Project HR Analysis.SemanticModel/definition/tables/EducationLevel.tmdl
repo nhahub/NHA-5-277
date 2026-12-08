@@ -1,0 +1,32 @@
+table EducationLevel
+	lineageTag: ba3e66fd-6f09-4fbc-b496-ceb460d55c10
+
+	column EducationLevelID
+		dataType: int64
+		formatString: 0
+		lineageTag: ae28048b-9944-4c2e-bd7b-f77a89c7feaa
+		summarizeBy: none
+		sourceColumn: EducationLevelID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 219ec88b-d9db-423d-bee5-5d80e49cf943
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition EducationLevel = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\somaia\DEPI\Graduation Project\Graduation Project\HR\EducationLevel.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"EducationLevelID", Int64.Type}, {"EducationLevel", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

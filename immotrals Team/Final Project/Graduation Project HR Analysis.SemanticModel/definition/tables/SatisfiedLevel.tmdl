@@ -1,0 +1,32 @@
+table SatisfiedLevel
+	lineageTag: e58d0ed5-eece-4970-9256-b3eff97e6f8f
+
+	column SatisfactionID
+		dataType: int64
+		formatString: 0
+		lineageTag: f875cd45-bb89-4f54-9658-61362ed39c59
+		summarizeBy: none
+		sourceColumn: SatisfactionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SatisfactionLevel
+		dataType: string
+		lineageTag: 83e65a5b-fd95-4849-a4a6-207fb0e6cafa
+		summarizeBy: none
+		sourceColumn: SatisfactionLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SatisfiedLevel = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\somaia\DEPI\Graduation Project\Graduation Project\HR\SatisfiedLevel.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"SatisfactionID", Int64.Type}, {"SatisfactionLevel", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Graduation Project HR Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3831abc-c5b6-4d6e-8d73-a24cf8c21943"
+  }
+}

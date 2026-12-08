@@ -1,0 +1,116 @@
+table PerformanceRating
+	lineageTag: bbc81bbd-5448-406b-b38c-74196389c2c6
+
+	column PerformanceID
+		dataType: string
+		lineageTag: aacd96f5-203e-4e87-88c1-6fa5e172d120
+		summarizeBy: none
+		sourceColumn: PerformanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 5644874f-7db8-4c67-81cb-fb7d75ac249d
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 859c2099-d2f8-4845-9898-fdf7428d875d
+		summarizeBy: none
+		sourceColumn: ReviewDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 3852cf5f-15bb-4edf-b5a4-c10f7b21a19b
+		summarizeBy: none
+		sourceColumn: EnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 1433fa65-5356-450c-816a-2149e84b5fe5
+		summarizeBy: sum
+		sourceColumn: JobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column RelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 6be49812-99b9-4267-9525-01610dd0e0cc
+		summarizeBy: sum
+		sourceColumn: RelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingOpportunitiesWithinYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ded5adb-0775-4701-ae4c-4662d3d6d3a5
+		summarizeBy: sum
+		sourceColumn: TrainingOpportunitiesWithinYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingOpportunitiesTaken
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b6c7a29-7e69-491a-8df3-1b9d6848ac39
+		summarizeBy: sum
+		sourceColumn: TrainingOpportunitiesTaken
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f1b3240-e3a8-403b-b1db-ccc86837de40
+		summarizeBy: sum
+		sourceColumn: WorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column SelfRating
+		dataType: int64
+		formatString: 0
+		lineageTag: be096134-fb9a-48d1-bf7d-0e429a54bf05
+		summarizeBy: sum
+		sourceColumn: SelfRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerRating
+		dataType: int64
+		formatString: 0
+		lineageTag: df56f949-e6f9-405a-9c72-b49bf1f20713
+		summarizeBy: none
+		sourceColumn: ManagerRating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PerformanceRating = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\somaia\DEPI\Graduation Project\Graduation Project\HR\PerformanceRating.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"PerformanceID", type text}, {"EmployeeID", type text}, {"ReviewDate", type date}, {"EnvironmentSatisfaction", Int64.Type}, {"JobSatisfaction", Int64.Type}, {"RelationshipSatisfaction", Int64.Type}, {"TrainingOpportunitiesWithinYear", Int64.Type}, {"TrainingOpportunitiesTaken", Int64.Type}, {"WorkLifeBalance", Int64.Type}, {"SelfRating", Int64.Type}, {"ManagerRating", Int64.Type}}),
+				  #"Trimmed text" = Table.TransformColumns(#"Changed column type", {{"PerformanceID", each Text.Trim(_), type nullable text}}),
+				  #"Trimmed text 1" = Table.TransformColumns(#"Trimmed text", {{"EmployeeID", each Text.Trim(_), type nullable text}})
+				in
+				  #"Trimmed text 1"
+
+	annotation PBI_ResultType = Table
+

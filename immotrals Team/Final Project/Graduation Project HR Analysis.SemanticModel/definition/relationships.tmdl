@@ -1,0 +1,55 @@
+relationship AutoDetected_cf22254b-91c6-4b75-aac6-08a9b97093f2
+	fromColumn: PerformanceRating.EmployeeID
+	toColumn: Employee.EmployeeID
+
+relationship faa97c10-d449-f37b-a72e-b5c44ccfe49d
+	fromColumn: Employee.HireDate
+	toColumn: 'Date Manager'.Date
+
+relationship 3108685d-4c93-0809-af21-c91d5be01df9
+	isActive: false
+	fromColumn: PerformanceRating.ReviewDate
+	toColumn: 'Date Manager'.Date
+
+relationship f7394909-54b1-c847-e871-57e461175c40
+	fromColumn: Employee.Education
+	toColumn: EducationLevel.EducationLevelID
+
+relationship 064358f4-f0a3-5175-05a0-149b042b79a0
+	fromColumn: PerformanceRating.EnvironmentSatisfaction
+	toColumn: SatisfiedLevel.SatisfactionID
+
+relationship 3086f782-133c-2d45-3db0-aca1db049ed4
+	isActive: false
+	fromColumn: PerformanceRating.JobSatisfaction
+	toColumn: SatisfiedLevel.SatisfactionID
+
+relationship 0a7c6852-4c80-13ee-5d05-300885085a77
+	isActive: false
+	fromColumn: PerformanceRating.RelationshipSatisfaction
+	toColumn: SatisfiedLevel.SatisfactionID
+
+relationship 8524cd6e-723f-6682-9be7-3f597f246de7
+	fromColumn: PerformanceRating.ManagerRating
+	toColumn: RatingLevel.RatingID
+
+relationship 9e22f44b-7d3b-5b9a-f687-2aec70cfe585
+	isActive: false
+	fromColumn: PerformanceRating.SelfRating
+	toColumn: RatingLevel.RatingID
+
+relationship 26257437-312c-a31f-f4e3-aea6c6e5faf2
+	isActive: false
+	fromColumn: PerformanceRating.WorkLifeBalance
+	toColumn: SatisfiedLevel.SatisfactionID
+
+relationship 8190f099-c483-972c-d34a-985ddcb94dd5
+	isActive: false
+	fromColumn: PerformanceRating.TrainingOpportunitiesTaken
+	toColumn: RatingLevel.RatingID
+
+relationship 2ff93607-c14e-8670-44c3-4cc45706f2c0
+	isActive: false
+	fromColumn: PerformanceRating.TrainingOpportunitiesWithinYear
+	toColumn: RatingLevel.RatingID
+

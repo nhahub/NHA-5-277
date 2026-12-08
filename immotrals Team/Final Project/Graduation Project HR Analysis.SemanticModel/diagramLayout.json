@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 593,
+        "y": 74
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 476,
+            "y": 0
+          },
+          "nodeIndex": "Employee",
+          "nodeLineageTag": "823fe709-4cb2-4389-9989-ae5cefd3a273",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 869.59999847412109,
+            "y": 0
+          },
+          "nodeIndex": "PerformanceRating",
+          "nodeLineageTag": "bbc81bbd-5448-406b-b38c-74196389c2c6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 131,
+            "y": 38
+          },
+          "nodeIndex": "EducationLevel",
+          "nodeLineageTag": "ba3e66fd-6f09-4fbc-b496-ceb460d55c10",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1221,
+            "y": 209
+          },
+          "nodeIndex": "RatingLevel",
+          "nodeLineageTag": "7510858b-b1b1-4965-ad1c-6a36eef34a4a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1220,
+            "y": 22
+          },
+          "nodeIndex": "SatisfiedLevel",
+          "nodeLineageTag": "e58d0ed5-eece-4970-9256-b3eff97e6f8f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 673.99996948242188,
+            "y": 380
+          },
+          "nodeIndex": "Date Manager",
+          "nodeLineageTag": "da2180e3-8ff0-4929-8567-09732c7d7b3e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1374,
+            "y": 238
+          },
+          "nodeIndex": "Dax Table",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,32 @@
+table RatingLevel
+	lineageTag: 7510858b-b1b1-4965-ad1c-6a36eef34a4a
+
+	column RatingID
+		dataType: int64
+		formatString: 0
+		lineageTag: b3e0d5d4-65a8-4c0c-b9aa-9980d64a5581
+		summarizeBy: none
+		sourceColumn: RatingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatingLevel
+		dataType: string
+		lineageTag: be50d932-a812-431f-bd15-44c34881552c
+		summarizeBy: none
+		sourceColumn: RatingLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RatingLevel = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\somaia\DEPI\Graduation Project\Graduation Project\HR\RatingLevel.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"RatingID", Int64.Type}, {"RatingLevel", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

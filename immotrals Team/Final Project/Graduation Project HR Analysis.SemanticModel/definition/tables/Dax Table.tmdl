@@ -1,0 +1,131 @@
+table 'Dax Table'
+	lineageTag: 2fb3a677-84ed-46b7-a213-6d1ba85e42e2
+
+	measure '# Employees' = DISTINCTCOUNT(Employee[EmployeeID])
+		formatString: 0.0
+		lineageTag: f45c441e-4494-44d3-9fb5-1457a830df1b
+
+	measure 'Active Employees' = CALCULATE([# Employees],Employee[Attrition]="No")
+		formatString: 0.0
+		lineageTag: 43190c33-fce7-4f56-b9c4-52ffe2cfbb3c
+
+	measure 'Employees Left' = CALCULATE([# Employees],Employee[Attrition]="Yes")
+		formatString: 0
+		lineageTag: 2aabb300-fc85-499e-9574-c7a84cfb4f0c
+
+	measure 'Avg. Age' = AVERAGE(Employee[Age])
+		lineageTag: 1675a0db-21de-4244-bafc-0b47ac32f39b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Salary' = AVERAGE(Employee[Salary])
+		lineageTag: b2286256-36ee-4f90-8988-15c763ac3787
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Tenure' = AVERAGE(Employee[YearsAtCompany])
+		lineageTag: fb1d8510-c9a5-45f4-b0a9-53193d163fbc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attrition Rate %' = DIVIDE([Employees Left],[# Employees],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 53db8746-391a-4c9b-b554-66e76319593a
+
+	measure '# Jobs' = DISTINCTCOUNT(Employee[JobRole])
+		formatString: 0
+		lineageTag: af7bfa05-cac3-4592-847e-4c04249025f4
+
+	measure '# Department' = DISTINCTCOUNT(Employee[Department])
+		formatString: 0
+		lineageTag: 4bba156f-9953-465d-b1b3-fe3740b5b2df
+
+	measure 'Avg. Distance' = AVERAGE(Employee[DistanceFromHome (KM)])
+		lineageTag: 0fc1b6d7-9c1d-4f38-9fec-1f9ceed60a31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Performance Reviews' = DISTINCTCOUNT(PerformanceRating[PerformanceID])
+		formatString: 0.0
+		lineageTag: 894e504f-e200-4456-8ea5-8bed83f49cce
+
+	measure 'Avg. Self Raiting' = AVERAGE(PerformanceRating[SelfRating])
+		lineageTag: 2fdd4496-202c-42f1-aa65-e029adb47e6a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Manager Raiting' = AVERAGE(PerformanceRating[ManagerRating])
+		lineageTag: d4ad1141-3eeb-4dca-8593-43d6da7a837c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Rating Gap' = AVERAGEX(PerformanceRating,PerformanceRating[SelfRating]-PerformanceRating[ManagerRating])
+		lineageTag: 0330e113-7414-49b5-a3ac-08adffb53669
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Environment Satisfaction' = AVERAGE(PerformanceRating[EnvironmentSatisfaction])
+		lineageTag: 5a7a71e8-451c-4470-bff5-6a593bdd2294
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Job Satisfaction' = AVERAGE(PerformanceRating[JobSatisfaction])
+		lineageTag: be7bfe4b-3fb2-44d2-a52e-4013ac7bb783
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Work-life Balance' = AVERAGE(PerformanceRating[WorkLifeBalance])
+		lineageTag: 085f76f5-8cd2-4885-8f10-e495f1bfc5c3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Training Opportunities' = SUM(PerformanceRating[TrainingOpportunitiesWithinYear])
+		formatString: 0.0
+		lineageTag: 8a6c58c4-5b1c-4fd9-b4e0-766225092540
+
+	measure '# Training Taken' = SUM(PerformanceRating[TrainingOpportunitiesTaken])
+		formatString: 0.0
+		lineageTag: be095f10-b0ae-41b2-9483-38d790415ee2
+
+	measure 'Training Rate' = DIVIDE([# Training Taken],[# Training Opportunities],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 23986ce5-38f0-400e-8e30-2b45f1be6f8c
+
+	measure 'Avg. Years since last promotion' = AVERAGE(Employee[YearsSinceLastPromotion])
+		lineageTag: 7cb88aa4-d11d-419f-89dd-b4023fbfe621
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Years in current Role' = AVERAGE(Employee[YearsInMostRecentRole])
+		lineageTag: 735a1214-b0bd-444c-804a-297f0bc2e977
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg. Years with current Manager' = AVERAGE(Employee[YearsWithCurrManager])
+		lineageTag: c3c3de26-edcf-419b-a259-bfc2dce2304b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Salary' = SUM(Employee[Salary])
+		formatString: 0
+		lineageTag: f84ae53a-f560-41de-aaf4-2c731287eeb9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Median Salary' = MEDIAN(Employee[Salary])
+		lineageTag: fe8a15c9-da12-40c7-b076-0ac8a717f3c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dax Table' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"Column1", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed column type",{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

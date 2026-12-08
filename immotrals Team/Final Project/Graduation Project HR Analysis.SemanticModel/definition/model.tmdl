@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Employee","PerformanceRating","RatingLevel","SatisfiedLevel","EducationLevel","Dax Table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Employee
+ref table PerformanceRating
+ref table RatingLevel
+ref table SatisfiedLevel
+ref table EducationLevel
+ref table 'Date Manager'
+ref table 'Dax Table'
+
+ref cultureInfo en-US
+

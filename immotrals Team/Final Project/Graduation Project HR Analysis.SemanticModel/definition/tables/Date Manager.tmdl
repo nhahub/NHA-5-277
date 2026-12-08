@@ -1,0 +1,53 @@
+table 'Date Manager'
+	lineageTag: da2180e3-8ff0-4929-8567-09732c7d7b3e
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 241e65c0-5286-4b9f-a05c-e1b27578b0cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Date Manager'[Date])
+		formatString: 0
+		lineageTag: 73acb557-4e87-4f05-aef8-9611de3281a6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & QUARTER('Date Manager'[Date])
+		lineageTag: 948ddb3d-51b9-42b6-aa4f-a4dddee9205e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH('Date Manager'[Date])
+		formatString: 0
+		lineageTag: dc14ceb5-beb9-47a3-abf8-8ec8e0808604
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT('Date Manager'[Date],"MMMM")
+		lineageTag: b35aea19-c3b6-4e71-8e6b-db8893d6ebdf
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name' = FORMAT('Date Manager'[Date],"DDDD")
+		lineageTag: d10c3465-e083-45d4-bf2f-7541166a2cfe
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Manager' = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = a561a2de0d8e4a4fa4f1e28c8496db83
+
