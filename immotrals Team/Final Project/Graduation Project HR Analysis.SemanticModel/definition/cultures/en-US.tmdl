@@ -6495,7 +6495,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dax Table",
-			          "ConceptualProperty": "Avg. Self Raiting"
+			          "ConceptualProperty": "Avg. Self Rating"
 			        }
 			      },
 			      "State": "Generated",
@@ -6521,7 +6521,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Dax Table",
-			          "ConceptualProperty": "Avg. Manager Raiting"
+			          "ConceptualProperty": "Avg. Manager Rating"
 			        }
 			      },
 			      "State": "Generated",

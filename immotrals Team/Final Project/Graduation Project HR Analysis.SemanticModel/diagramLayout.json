@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 593,
-        "y": 74
+        "x": 440,
+        "y": 0
       },
       "nodes": [
         {
@@ -88,12 +88,13 @@
         },
         {
           "location": {
-            "x": 1374,
-            "y": 238
+            "x": 984,
+            "y": 357
           },
           "nodeIndex": "Dax Table",
+          "nodeLineageTag": "2fb3a677-84ed-46b7-a213-6d1ba85e42e2",
           "size": {
-            "height": 104,
+            "height": 336,
             "width": 234
           },
           "zIndex": 1

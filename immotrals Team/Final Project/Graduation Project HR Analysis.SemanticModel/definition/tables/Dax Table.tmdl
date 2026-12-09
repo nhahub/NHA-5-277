@@ -2,8 +2,10 @@ table 'Dax Table'
 	lineageTag: 2fb3a677-84ed-46b7-a213-6d1ba85e42e2
 
 	measure '# Employees' = DISTINCTCOUNT(Employee[EmployeeID])
-		formatString: 0.0
+		formatString: 0
 		lineageTag: f45c441e-4494-44d3-9fb5-1457a830df1b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Active Employees' = CALCULATE([# Employees],Employee[Attrition]="No")
 		formatString: 0.0
@@ -14,9 +16,10 @@ table 'Dax Table'
 		lineageTag: 2aabb300-fc85-499e-9574-c7a84cfb4f0c
 
 	measure 'Avg. Age' = AVERAGE(Employee[Age])
+		formatString: 0
 		lineageTag: 1675a0db-21de-4244-bafc-0b47ac32f39b
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isDecimal":true}
 
 	measure 'Avg. Salary' = AVERAGE(Employee[Salary])
 		lineageTag: b2286256-36ee-4f90-8988-15c763ac3787
@@ -49,12 +52,12 @@ table 'Dax Table'
 		formatString: 0.0
 		lineageTag: 894e504f-e200-4456-8ea5-8bed83f49cce
 
-	measure 'Avg. Self Raiting' = AVERAGE(PerformanceRating[SelfRating])
+	measure 'Avg. Self Rating' = AVERAGE(PerformanceRating[SelfRating])
 		lineageTag: 2fdd4496-202c-42f1-aa65-e029adb47e6a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Avg. Manager Raiting' = AVERAGE(PerformanceRating[ManagerRating])
+	measure 'Avg. Manager Rating' = AVERAGE(PerformanceRating[ManagerRating])
 		lineageTag: d4ad1141-3eeb-4dca-8593-43d6da7a837c
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}

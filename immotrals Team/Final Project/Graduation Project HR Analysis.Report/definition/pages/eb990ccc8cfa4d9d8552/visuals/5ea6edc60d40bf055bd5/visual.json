@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5ea6edc60d40bf055bd5",
   "position": {
-    "x": 798,
-    "y": 661,
-    "z": 18000,
-    "height": 395,
-    "width": 536,
-    "tabOrder": 18000
+    "x": 921.11742374656365,
+    "y": 660.52624689095433,
+    "z": 17000,
+    "height": 396.31574813457257,
+    "width": 412.60269668804818,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "columnChart",
@@ -29,6 +29,52 @@
               "queryRef": "Employee.BusinessTravel",
               "nativeQueryRef": "BusinessTravel",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Active Employees"
+                }
+              },
+              "queryRef": "Dax Table.Active Employees",
+              "nativeQueryRef": "Active Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Employees Left"
+                }
+              },
+              "queryRef": "Dax Table.Employees Left",
+              "nativeQueryRef": "Employees Left"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Attrition Rate %"
+                }
+              },
+              "queryRef": "Dax Table.Attrition Rate %",
+              "nativeQueryRef": "Attrition Rate %"
             }
           ]
         },
@@ -962,6 +1008,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Times New Roman'''"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# Employees by Business Travel'"
                 }
               }
             }

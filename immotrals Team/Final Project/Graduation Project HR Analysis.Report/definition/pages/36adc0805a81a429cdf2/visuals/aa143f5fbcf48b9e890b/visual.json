@@ -23,11 +23,11 @@
                       "Entity": "Dax Table"
                     }
                   },
-                  "Property": "Avg. Self Raiting"
+                  "Property": "Avg. Self Rating"
                 }
               },
               "queryRef": "Dax Table.Avg. Self Raiting",
-              "nativeQueryRef": "Avg. Self Raiting"
+              "nativeQueryRef": "Avg. Self Rating"
             }
           ]
         }

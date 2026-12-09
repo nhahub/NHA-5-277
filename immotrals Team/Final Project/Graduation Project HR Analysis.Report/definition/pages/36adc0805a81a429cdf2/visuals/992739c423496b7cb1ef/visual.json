@@ -23,11 +23,11 @@
                       "Entity": "Dax Table"
                     }
                   },
-                  "Property": "Avg. Manager Raiting"
+                  "Property": "Avg. Manager Rating"
                 }
               },
               "queryRef": "Dax Table.Avg. Manager Raiting",
-              "nativeQueryRef": "Avg. Manager Raiting"
+              "nativeQueryRef": "Avg. Manager Rating"
             }
           ]
         }

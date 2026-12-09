@@ -56,8 +56,48 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "goal1199123759613464.png",
+          "path": "goal1199123759613464.png",
+          "type": "Image"
+        },
+        {
+          "name": "good-feedback3138118468523571.png",
+          "path": "good-feedback3138118468523571.png",
+          "type": "Image"
+        },
+        {
+          "name": "job-interview3781511208603381.png",
+          "path": "job-interview3781511208603381.png",
+          "type": "Image"
+        },
+        {
+          "name": "log-out8118281070400647.png",
+          "path": "log-out8118281070400647.png",
+          "type": "Image"
+        },
+        {
           "name": "Logo037246982875110524.png",
           "path": "Logo037246982875110524.png",
+          "type": "Image"
+        },
+        {
+          "name": "mentorship8323011948515076.png",
+          "path": "mentorship8323011948515076.png",
+          "type": "Image"
+        },
+        {
+          "name": "presentation8115154354485674.png",
+          "path": "presentation8115154354485674.png",
+          "type": "Image"
+        },
+        {
+          "name": "salary011693240253963788.png",
+          "path": "salary011693240253963788.png",
+          "type": "Image"
+        },
+        {
+          "name": "teamwork5892981713802032.png",
+          "path": "teamwork5892981713802032.png",
           "type": "Image"
         }
       ]

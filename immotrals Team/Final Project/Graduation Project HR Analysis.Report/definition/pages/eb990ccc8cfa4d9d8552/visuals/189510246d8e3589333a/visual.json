@@ -1171,6 +1171,13 @@
                   "Value": "'''Times New Roman'''"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# Employees by Education Field'"
+                }
+              }
             }
           }
         }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Dax Table.# Employees",
-              "nativeQueryRef": "# Employees"
+              "nativeQueryRef": "# Employees",
+              "format": "0"
             }
           ]
         }
@@ -79,6 +80,20 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dax Table.# Employees"
           }
         }
       ],

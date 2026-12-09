@@ -4,10 +4,10 @@
   "position": {
     "x": 732.91268490640141,
     "y": 693.10014399790543,
-    "z": 12000,
+    "z": 11000,
     "height": 369.17083387877994,
     "width": 465.08286424924728,
-    "tabOrder": 12000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "columnChart",
@@ -29,6 +29,38 @@
               "queryRef": "Employee.BusinessTravel",
               "nativeQueryRef": "BusinessTravel",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Active Employees"
+                }
+              },
+              "queryRef": "Dax Table.Active Employees",
+              "nativeQueryRef": "Active Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Employees Left"
+                }
+              },
+              "queryRef": "Dax Table.Employees Left",
+              "nativeQueryRef": "Employees Left"
             }
           ]
         },
@@ -963,6 +995,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Times New Roman'''"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Attrition Rate % by Business Travel'"
                 }
               }
             }

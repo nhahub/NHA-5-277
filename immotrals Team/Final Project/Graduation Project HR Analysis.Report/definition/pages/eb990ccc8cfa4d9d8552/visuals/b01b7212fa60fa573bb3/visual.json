@@ -6,7 +6,7 @@
     "y": 660.52624689095433,
     "z": 15000,
     "height": 394.50608718418641,
-    "width": 528.42099751276351,
+    "width": 647.85862023825109,
     "tabOrder": 15000
   },
   "visual": {
@@ -29,6 +29,52 @@
               "queryRef": "EducationLevel.EducationLevel",
               "nativeQueryRef": "EducationLevel",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Active Employees"
+                }
+              },
+              "queryRef": "Dax Table.Active Employees",
+              "nativeQueryRef": "Active Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Employees Left"
+                }
+              },
+              "queryRef": "Dax Table.Employees Left",
+              "nativeQueryRef": "Employees Left"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Attrition Rate %"
+                }
+              },
+              "queryRef": "Dax Table.Attrition Rate %",
+              "nativeQueryRef": "Attrition Rate %"
             }
           ]
         },
@@ -880,6 +926,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Times New Roman'''"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# Employees by Education Level'"
                 }
               }
             }

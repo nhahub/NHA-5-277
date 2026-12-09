@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e8204454a96b7a14a411",
+  "name": "4f39db558688e6fc7c37",
   "position": {
-    "x": 253.35253305406468,
+    "x": 1692.0329886110749,
     "y": 162.86948553475585,
-    "z": 7000,
+    "z": 19000,
     "height": 112.19897892394293,
-    "width": 226.20761879827202,
-    "tabOrder": 7000
+    "width": 206.30134834402409,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "Dax Table"
                     }
                   },
-                  "Property": "Active Employees"
+                  "Property": "Attrition Rate %"
                 }
               },
-              "queryRef": "Dax Table.Active Employees",
-              "nativeQueryRef": "Active Employees"
+              "queryRef": "Dax Table.Attrition Rate %",
+              "nativeQueryRef": "Attrition Rate %"
             }
           ]
         }

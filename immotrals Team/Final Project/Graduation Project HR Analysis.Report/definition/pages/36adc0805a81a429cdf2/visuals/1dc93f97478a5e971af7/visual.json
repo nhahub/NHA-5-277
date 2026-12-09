@@ -32,6 +32,38 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "# Performance Reviews"
+                }
+              },
+              "queryRef": "Dax Table.# Performance Reviews",
+              "nativeQueryRef": "# Performance Reviews"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Avg. Rating Gap"
+                }
+              },
+              "queryRef": "Dax Table.Avg. Rating Gap",
+              "nativeQueryRef": "Avg. Rating Gap"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -42,11 +74,11 @@
                       "Entity": "Dax Table"
                     }
                   },
-                  "Property": "Avg. Manager Raiting"
+                  "Property": "Avg. Manager Rating"
                 }
               },
               "queryRef": "Dax Table.Avg. Manager Raiting",
-              "nativeQueryRef": "Avg. Manager Raiting"
+              "nativeQueryRef": "Avg. Manager Rating"
             }
           ]
         }
@@ -61,7 +93,7 @@
                     "Entity": "Dax Table"
                   }
                 },
-                "Property": "Avg. Manager Raiting"
+                "Property": "Avg. Manager Rating"
               }
             },
             "direction": "Descending"

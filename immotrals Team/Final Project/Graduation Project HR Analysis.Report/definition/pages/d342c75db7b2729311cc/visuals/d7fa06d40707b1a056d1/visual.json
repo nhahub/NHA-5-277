@@ -4,10 +4,10 @@
   "position": {
     "x": 732.91268490640141,
     "y": 291.35541301217438,
-    "z": 11000,
+    "z": 10000,
     "height": 394.50608718418641,
     "width": 465.08286424924728,
-    "tabOrder": 11000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "pieChart",
@@ -29,6 +29,38 @@
               "queryRef": "Employee.Gender",
               "nativeQueryRef": "Gender",
               "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Active Employees"
+                }
+              },
+              "queryRef": "Dax Table.Active Employees",
+              "nativeQueryRef": "Active Employees"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "Employees Left"
+                }
+              },
+              "queryRef": "Dax Table.Employees Left",
+              "nativeQueryRef": "Employees Left"
             }
           ]
         },
@@ -616,6 +648,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'''Times New Roman'''"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Attrition Rate % by Gender'"
                 }
               }
             }

@@ -32,6 +32,24 @@
             }
           ]
         },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax Table"
+                    }
+                  },
+                  "Property": "# Training Taken"
+                }
+              },
+              "queryRef": "Dax Table.# Training Taken",
+              "nativeQueryRef": "# Training Taken"
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {

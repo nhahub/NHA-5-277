@@ -213,6 +213,14 @@ table Employee
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Tenure Band'
+		dataType: string
+		lineageTag: 6e64ce5d-9291-4494-9ac9-e4291d3b2033
+		summarizeBy: none
+		sourceColumn: Tenure Band
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Employee = m
 		mode: import
 		source =
@@ -225,9 +233,12 @@ table Employee
 				  #"Inserted merged column" = Table.AddColumn(#"Changed column type 1", "Full Name", each Text.Combine({[FirstName], [LastName]}, " "), type text),
 				  #"Reordered columns" = Table.ReorderColumns(#"Inserted merged column", {"EmployeeID", "FirstName", "LastName", "Full Name", "Gender", "Age", "BusinessTravel", "Department", "DistanceFromHome (KM)", "State", "Ethnicity", "Education", "EducationField", "JobRole", "MaritalStatus", "Salary", "StockOptionLevel", "OverTime", "HireDate", "Attrition", "YearsAtCompany", "YearsInMostRecentRole", "YearsSinceLastPromotion", "YearsWithCurrManager"}),
 				  #"Inserted conditional column" = Table.AddColumn(#"Reordered columns", "Age Group", each if [Age] <= 24 then "Under 25" else if [Age] <= 34 then "25-34" else if [Age] <= 44 then "35-44" else if [Age] <= 54 then "45-54" else 55),
-				  #"Reordered columns 1" = Table.ReorderColumns(#"Inserted conditional column", {"EmployeeID", "FirstName", "LastName", "Full Name", "Gender", "Age", "Age Group", "BusinessTravel", "Department", "DistanceFromHome (KM)", "State", "Ethnicity", "Education", "EducationField", "JobRole", "MaritalStatus", "Salary", "StockOptionLevel", "OverTime", "HireDate", "Attrition", "YearsAtCompany", "YearsInMostRecentRole", "YearsSinceLastPromotion", "YearsWithCurrManager"})
+				  #"Reordered columns 1" = Table.ReorderColumns(#"Inserted conditional column", {"EmployeeID", "FirstName", "LastName", "Full Name", "Gender", "Age", "Age Group", "BusinessTravel", "Department", "DistanceFromHome (KM)", "State", "Ethnicity", "Education", "EducationField", "JobRole", "MaritalStatus", "Salary", "StockOptionLevel", "OverTime", "HireDate", "Attrition", "YearsAtCompany", "YearsInMostRecentRole", "YearsSinceLastPromotion", "YearsWithCurrManager"}),
+				  #"Inserted conditional column 1" = Table.AddColumn(#"Reordered columns 1", "Tenure Band", each if [YearsAtCompany] < 2 then "<2 Years" else if [YearsAtCompany] <= 4 then "2 - 4 Years" else if [YearsAtCompany] <= 7 then "5 - 7 Years" else "8 - 10 Years"),
+				  #"Reordered columns 2" = Table.ReorderColumns(#"Inserted conditional column 1", {"EmployeeID", "FirstName", "LastName", "Full Name", "Gender", "Age", "Age Group", "BusinessTravel", "Department", "DistanceFromHome (KM)", "State", "Ethnicity", "Education", "EducationField", "JobRole", "MaritalStatus", "Salary", "StockOptionLevel", "OverTime", "HireDate", "Attrition", "YearsAtCompany", "Tenure Band", "YearsInMostRecentRole", "YearsSinceLastPromotion", "YearsWithCurrManager"}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Reordered columns 2", {{"Age Group", type text}})
 				in
-				  #"Reordered columns 1"
+				  #"Changed column type 2"
 
 	annotation PBI_ResultType = Table
 
